@@ -233,8 +233,6 @@ module Make(M : sig val mode : mode end) = struct
 
   (* globals for the sharing state *)
   and sharing_global_state = {
-    ss_env: (term,ty) Env.t;
-    (* global environment for typing *)
     mutable ss_num: int;
     (* fresh name generator *)
   }
@@ -260,8 +258,8 @@ module Make(M : sig val mode : mode end) = struct
       ss_global_guards = [];
     }
 
-  let share_of_env ~env : sharing_state =
-    let g = { ss_env=env; ss_num=0 } in
+  let share_create () : sharing_state =
+    let g = { ss_num=0 } in
     share_of_globals g
 
   let pp_cell out (c:sharing_cell) = Var.pp_full out c.sc_var
@@ -573,7 +571,7 @@ module Make(M : sig val mode : mode end) = struct
       let t' = tr_term_rec share' pol t in
       introduce_lets share' t' ~start:`All
     in
-    let share = share_of_env ~env:state.env in
+    let share = share_create () in
     tr_term_block_lets share pol t
 
   let tr_ty _ _ ty = ty

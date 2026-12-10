@@ -1,7 +1,7 @@
 
 (* This file is free software, part of nunchaku. See file "license" for more details. *)
 
-module Fields = Bit_set.Make(struct end)
+module Fields = Bit_set.Make()
 
 type fields = Fields.t
 

@@ -57,8 +57,6 @@ type state = {
   (* to decode mangled types *)
   ptrue: ID.t;
   (* pseudo-true : pseudo-prop *)
-  ty_cards: int ID.Tbl.t;
-  (* type -> exact cardinal, when available *)
 }
 
 (* declaration of this function/relation *)
@@ -122,7 +120,6 @@ let create_state ~pprop ~ptrue () =
     pprop_dom;
     ptrue;
     ty_decode_tbl=ID.Tbl.create 8;
-    ty_cards=ID.Tbl.create 8;
   } in
   (* declare ptrue *)
   let ptrue_fe = {

@@ -10,7 +10,12 @@
 
 (menhir
   ;(flags (--infer))
-  (modules Tip_parser TPTP_parser TPTP_model_parser Parser Parse_kodkod))
+  (modules Tip_parser TPTP_parser TPTP_model_parser Parser))
+
+(menhir
+  ; these tokens are consumed by hand in backends/Kodkod.ml
+  (flags --unused-token SECTION --unused-token COLON)
+  (modules Parse_kodkod))
 
 (ocamllex
   (modules TPTP_lexer Tip_lexer Lexer Lex_kodkod TPTP_model_lexer))

@@ -58,7 +58,7 @@ let get_then_add n offset =
   n := !n + offset;
   x
 
-module Make(X : sig end) : S = struct
+module Make() : S = struct
   type t = int
 
   let empty = 0

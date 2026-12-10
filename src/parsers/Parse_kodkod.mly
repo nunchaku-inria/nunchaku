@@ -8,7 +8,6 @@
 %}
 
 %token<Ast_kodkod.section> SECTION
-%token RELATION
 %token COLON (* : *)
 %token COMMA (* , *)
 %token L_BRACE

@@ -183,7 +183,6 @@ end
 type new_fun = {
   nf_id: ID.t;  (* name of new function *)
   nf_ty: ty;
-  nf_specialized_from: ID.t; (* source *)
 }
 
 type new_funs = {
@@ -214,8 +213,6 @@ type state = {
   (* used for new names *)
   decode: decode_state;
   (* used for decoding new symbols *)
-  new_decls: (term, ty) Stmt.t CCVector.vector;
-  (* vector of new declarations *)
   at_cache: AT.cache;
   (* for computing cardinalities *)
 }
@@ -225,7 +222,6 @@ let create_state () : state = {
   new_funs=ID.Tbl.create 32;
   count=0;
   decode=ID.Tbl.create 32;
-  new_decls=CCVector.create();
   at_cache=AT.create_cache ();
 }
 
@@ -733,7 +729,6 @@ and get_new_fun ~self ~depth f ~old_ty ~new_ty args =
           ~needs_at:(ID.needs_at f) ~pol:(ID.polarity f)
           (Printf.sprintf "%s_spec_%d" (ID.to_string_slug f) state.count) in
       let nf = {
-        nf_specialized_from=f;
         nf_id=name;
         nf_ty=new_ty;
       } in
@@ -951,8 +946,7 @@ let dispatch = {
 module InstanceGraph = struct
   type vertex = {
     v_spec_id: ID.t; (* name of the specialized function *)
-    v_non_spec_id: ID.t; (* name of the generic function, before specialization *)
-    v_all_args: term list; (* all arguments to [v_non_spec_id] *)
+    v_all_args: term list; (* all arguments to the generic function *)
     v_spec_args: (int * term) list;
     v_other_args: term list;
     v_closure_vars: ty Var.t list; (* free variables of [v_spec_args] *)
@@ -966,8 +960,6 @@ module InstanceGraph = struct
   type t = {
     id: ID.t;
     (* function that is specialized in various ways *)
-    ty_args : ty list;
-    (* type parameters of [id] *)
     vertices: (vertex * parent_edge option) list;
     (* list of all args used, plus their (optional) parent *)
   }
@@ -1017,7 +1009,7 @@ module InstanceGraph = struct
             let v_pattern = T.app_const id v_all_args in
             let v_spec_args=[] in
             let v_other_args=v_all_args in
-            {v_spec_id=id; v_non_spec_id=id; v_spec_args; v_closure_vars=[];
+            {v_spec_id=id; v_spec_args; v_closure_vars=[];
              v_other_args; v_all_args; v_pattern; }
           | `New (arg,nf) ->
             let v_all_args =
@@ -1037,12 +1029,12 @@ module InstanceGraph = struct
               T.free_vars_list (List.map snd v_spec_args) |> VarSet.to_list
             in
             let v_pattern = T.app_const id v_all_args in
-            {v_spec_id=nf.nf_id; v_non_spec_id=id; v_spec_args;
+            {v_spec_id=nf.nf_id; v_spec_args;
              v_closure_vars; v_other_args; v_all_args; v_pattern}
         )
       |> find_parents
     in
-    { id; ty_args; vertices; }
+    { id; vertices; }
 
   let all_vertices g =
     Iter.of_list g.vertices
