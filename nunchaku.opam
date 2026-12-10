@@ -20,7 +20,7 @@ depends: [
     "base-threads"
     "num"
     "qtest" {with-test}
-    "qcheck" {with-test}
+    "qcheck" {with-test & >= "0.91"}
     "ounit" {with-test}
     "odoc" {with-doc}
     "ocaml" {>= "4.14.0"}
