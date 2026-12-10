@@ -191,7 +191,7 @@ let sized' g = G.(3 -- 50 >>= g)
 (* TODO: polymorphism? *)
 
 let ty =
-  let base = G.oneofl [T.const S.a; T.const S.b; T.ty_prop] in
+  let base = G.oneof_list [T.const S.a; T.const S.b; T.ty_prop] in
   let pair' a b = app_const_ S.pair [a;b] in
   let list' a = app_const_ S.list [a] in
   let fun1 = T.ty_arrow in
@@ -204,7 +204,7 @@ let ty =
        else (
          (* for generating functions, take small type arguments *)
          let small = min 3 (n-1) in
-         frequency
+         oneof_weighted
            [ 3, base
            ; 1, return list' <*> self (n-1)
            ; 1, return pair' <*> self (n-1) <*> self (n-1)
@@ -268,7 +268,7 @@ and gen_atom_ rules ty subst vars size =
   );
   let open G in
   (* pick a rule randomly *)
-  frequencyl possible_rules >>= fun (subst, r) ->
+  oneof_list_weighted possible_rules >>= fun (subst, r) ->
   (* generate a term for each goal type *)
   let size' = size - 2 * List.length r.goals in
   gen_l_ rules r.goals subst vars size' >|= fun l ->
@@ -324,7 +324,7 @@ let generate ?(rand=mk_rand()) g = g rand
 
 let generate_l ?n ?(rand=mk_rand()) g =
   let n = CCOption.get_lazy (fun () -> G.(1 -- 50) rand) n in
-  G.list_repeat n g rand
+  G.list_size (G.return n) g rand
 
 let pp_rules() =
   Format.printf "rules:@ @[<v>%a@]@." (Utils.pp_list pp_rule) rules

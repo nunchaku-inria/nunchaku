@@ -124,13 +124,13 @@ let parse_string s : t or_error =
 (*$inject
   let sexp_gen =
     let mkatom a = `Atom a and mklist l = `List l in
-    let atom = Q.Gen.(map mkatom (string_size ~gen:printable (1 -- 30))) in
+    let atom = Q.Gen.(map mkatom (string_size_of (1 -- 30) printable)) in
     let gen = Q.Gen.(
       sized (fix
         (fun self n st -> match n with
         | 0 -> atom st
         | _ ->
-          frequency
+          oneof_weighted
             [ 1, atom
             ; 2, map mklist (list_size (0 -- 10) (self (n/10)))
             ] st
