@@ -4,7 +4,7 @@
 
 image::https://github.com/nunchaku-inria/nunchaku/actions/workflows/main.yml/badge.svg?branch=main[Build status on GitHub]
 
-A counter-example finder for higher-order logic, designed to be used from
+A counterexample finder for higher-order logic, designed to be used from
 various proof assistants. A spiritual successor to Nitpick.
 Documentation at https://nunchaku-inria.github.io/nunchaku/.
 

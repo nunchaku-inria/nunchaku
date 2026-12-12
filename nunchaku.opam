@@ -1,9 +1,9 @@
 opam-version: "2.0"
 name: "nunchaku"
 version: "0.6"
-authors: ["Simon Cruanes" "Jasmin Blanchette"]
+authors: ["Simon Cruanes" "Jasmin Blanchette", "Henrik Boeving"]
 maintainer: "simon.cruanes.2007@m4x.org"
-synopsis: "A counter-example finder for higher-order logic, designed to be used from various proof assistants"
+synopsis: "A counterexample finder for higher-order logic, designed to be used from various proof assistants"
 build: [
     ["dune" "build" "-p" name "-j" jobs]
     ["strip" "_build/default/src/main/nunchaku.exe"]
