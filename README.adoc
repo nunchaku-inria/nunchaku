@@ -1,7 +1,7 @@
 = Nunchaku
 
-A counter-example finder for higher-order logic, designed to be used from
-various proof assistants. A spiritual successor to Nitpick.
+A counterexample finder for higher-order logic, designed to be used from
+various proof assistants. A successor to Nitpick.
 
 == License
 
