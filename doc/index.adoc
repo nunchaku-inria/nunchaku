@@ -1,7 +1,7 @@
 = Nunchaku
 
-A counter-example finder for higher-order logic, designed to be used from
-various proof assistants. A spiritual successor to Nitpick.
+A counterexample finder for higher-order logic, designed to be used from
+various proof assistants. A successor to Nitpick.
 
 The development repository is hosted
 https://github.com/nunchaku-inria/nunchaku[on github]. Nunchaku is written in
@@ -19,4 +19,3 @@ nunchaku-users@lists.gforge.inria.fr
 == Misc
 
 More information can be found in the link:README.html[README].
-

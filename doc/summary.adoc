@@ -9,9 +9,9 @@ monomorphization::
     to keep only the relevant types and definitions
 elim matching::
     encode pattern matching into `DataSelect` / `DataTest` constructs
-    that can be used by CVC4
+    that can be used by cvc5
 recursion elimination::
-    <<rec_elim_encoding,encoding>> of recursive functions that are more suitable for CVC4's finite
+    <<rec_elim_encoding,encoding>> of recursive functions that are more suitable for cvc5's finite
     model finding.
 conversion to FO::
     check that the problem is now monomorphic first-order, and translate it
@@ -28,7 +28,7 @@ inlining/unfolding::
     (*todo*) related to specialization, this replaces some non-recursive
     functions by their definition
 encoding HO functions to arrays::
-    (*todo*) to have CVC4 synthesize some function `τ1 → τ2` passed as argument
+    (*todo*) to have cvc5 synthesize some function `τ1 → τ2` passed as argument
     to another function, where `τ1` is a finite type, encode the function as an
     `array τ1 τ2`.
 encoding dependent types::
@@ -41,8 +41,8 @@ encoding dependent types::
 
 Backends:
 
-CVC4::
-    send the first-order problem to CVC4 in SMTlib syntax, and read a model
+cvc5::
+    send the first-order problem to cvc5 in SMTlib syntax, and read a model
     back if it indicates `SAT`.
 Narrowing::
     (*wip*) given a problem where every symbol is computable (defined as a
@@ -141,8 +141,4 @@ where the first `nat` is an index.
 |===
 
 Then `even n` is either `exists k. even2 k n`, or we can enumerate `k`
-starting from `0` (or CVC4 could).
-
-
-
-
+starting from `0` (or cvc5 could).
